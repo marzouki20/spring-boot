@@ -44,6 +44,31 @@ public class VehiculeController {
         return vehiculeService.update(id, vehicule);
     }
 
+    @PutMapping("/{idVehicule}/agence/{idAgence}")
+    public Vehicule assignToAgence(@PathVariable Long idVehicule, @PathVariable Long idAgence) {
+        return vehiculeService.assignToAgence(idVehicule, idAgence);
+    }
+
+    @PutMapping("/{idVehicule}/equipement/{idEquipement}")
+    public Vehicule assignToEquipement(@PathVariable Long idVehicule, @PathVariable Long idEquipement) {
+        return vehiculeService.assignEquipements(
+                idVehicule,
+                List.of(idEquipement)
+        );
+    }
+    @DeleteMapping("/{idVehicule}/equipements/{idEquipement}")
+    public Vehicule unassignEquipement(
+            @PathVariable Long idVehicule,
+            @PathVariable Long idEquipement) {
+
+        return vehiculeService.unassignFromEquipement(idVehicule, idEquipement);
+    }
+
+    @PutMapping("/{idVehicule}/equipements")
+    public Vehicule assignEquipements(@PathVariable Long idVehicule, @RequestBody List<Long> idEquipements) {
+        return vehiculeService.assignEquipements(idVehicule, idEquipements);
+    }
+
     @DeleteMapping("/{id}")
     @org.springframework.web.bind.annotation.ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@PathVariable Long id) {

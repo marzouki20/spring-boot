@@ -17,4 +17,11 @@ public interface IVehiculeService {
     Vehicule update(Long id, Vehicule vehicule);
 
     void delete(Long id);
+
+    Vehicule assignToAgence(Long idVehicule, Long idAgence);
+
+
+
+    Vehicule assignEquipements(Long idVehicule, List<Long> idEquipements);
+    Vehicule unassignFromEquipement(Long idVehicule, Long idEquipement);
 }
