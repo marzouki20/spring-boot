@@ -9,9 +9,11 @@ import tn.esprit.autoloc.Service.IVehiculeService;
 import tn.esprit.autoloc.domain.Equipement;
 import tn.esprit.autoloc.domain.Vehicule;
 import tn.esprit.autoloc.domain.agence;
+import tn.esprit.autoloc.domain.CategorieVehicule;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @Service
@@ -47,6 +49,19 @@ public class VehiculeServiceImpl implements IVehiculeService {
     @Override
     public List<Vehicule> getAll() {
         return vehiculeRepository.findAll();
+    }
+
+    @Override
+    public List<Vehicule> findByCategorie(CategorieVehicule categorie) {
+        return vehiculeRepository.findByCategorie(categorie);
+    }
+
+    @Override
+    public List<Vehicule> findByCategorieAndTarifJournalierBetween(
+            CategorieVehicule categorie,
+            BigDecimal minTarif,
+            BigDecimal maxTarif) {
+        return vehiculeRepository.findByCategorieAndTarifJournalierBetween(categorie, minTarif, maxTarif);
     }
 
     @Override
@@ -120,7 +135,7 @@ public class VehiculeServiceImpl implements IVehiculeService {
         Equipement equipement = iEquipementRepository.findById(idEquipement)
                 .orElseThrow(() ->
                         new EntityNotFoundException("Equipement not found: "));
-
+4
         vehicule.getEquipements().remove(equipement);
 
         return vehiculeRepository.save(vehicule);

@@ -1,7 +1,9 @@
 package tn.esprit.autoloc.Service;
 
 import tn.esprit.autoloc.domain.Vehicule;
+import tn.esprit.autoloc.domain.CategorieVehicule;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 public interface IVehiculeService {
@@ -11,6 +13,13 @@ public interface IVehiculeService {
     Vehicule getById(Long id);
 
     List<Vehicule> getAll();
+
+    List<Vehicule> findByCategorie(CategorieVehicule categorie);
+
+    List<Vehicule> findByCategorieAndTarifJournalierBetween(
+            CategorieVehicule categorie,
+            BigDecimal minTarif,
+            BigDecimal maxTarif);
 
     Vehicule add(Vehicule vehicule);
 
